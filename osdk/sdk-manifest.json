@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-ashiba-actor-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiJpAshibaActor",
+  "ontologySha256": "7ec0c665123ad7e5c1baf53d28d28518e412c1399c891a02ef3ebad5139b9ed3",
+  "ontologyMetadataSha256": "3bf250f38c8941121353a7acd3ffbb01652767fc96c24de358bf7b3019fa8987",
+  "sdkTreeSha256": "812769e3d807be4e22f495416bf93af5282aabc2c0870ad57691d32038152958",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e92ee1300f7b74c7144ed01bea1ebfeb111ffe135963be949d86aeaca1cd0d0b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "30c197afa5c012a22ff3ef6d5e9b6b2a9149ef698bd1f2ed57456af12b5c8da7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5ed91efe2ef12ae8e3cdaf001b06d62f7e38749d4714e83e430da5995cbdf460"
+    },
+    {
+      "path": "sdk/ontology/actions/registerActorIdentity.ts",
+      "sha256": "bc27c3be85a34bf6bc27a394cd614c9e8489c0f229fcc530ab6e2d6e85ce47b9"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveDidDocument.ts",
+      "sha256": "928a97f0dcfb3687a3ce9792b44b6a29bc58e7b99c731b96a720b52832fbd02f"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeIdentityClaim.ts",
+      "sha256": "6ae74face9e09703b4070357667b8e66383f5f45b8ba29fd2daa7055e4ab5fcc"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleMurakumoGate.ts",
+      "sha256": "6a6227809b6b14635ef889d41924c0bc07625cf9cbcbd735ff39e5e57be9e2de"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCljkBuildHash.ts",
+      "sha256": "72fb5204e6f647de1d0eefe705467226fdc02eaaea02daa354d70ff0c536ff89"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6c83874a02def67733fabcd835b31a5a72cc4c7d9ed8d3980d5091dcf9af728f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5bc391b1800df1765343fad4a396d3e1dfeb0fd8c003e38387eac1279594165a"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorIdentity.ts",
+      "sha256": "9c3351fdf6a22da3f60c9b7b97d89ee2f45c97731e18b22201d8da0dc1bf771a"
+    },
+    {
+      "path": "sdk/ontology/objects/CljkOrigin.ts",
+      "sha256": "d98d229ff72dec8c192b18899c64fb79d6cedc25be697ed96a1e53d29b23a7e9"
+    },
+    {
+      "path": "sdk/ontology/objects/DidWebDocument.ts",
+      "sha256": "cc52a03910fcb5ceb06e94b260f6ded18c5b0cd8019ca80373933c5d55ee46ce"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentityClaim.ts",
+      "sha256": "23a113cbab9d03d01f1706a9ec735277177566b5185babb771d6c023aae77682"
+    },
+    {
+      "path": "sdk/ontology/objects/MurakumoGate.ts",
+      "sha256": "93d969c352c640426b03f8b55714db3ea4e239a6a5eba6a645e88466361d2e62"
+    },
+    {
+      "path": "sdk/ontology/objects/StorageProfile.ts",
+      "sha256": "375120cf0b0bac4956cff7eb9262f463f6939eb2446ccbfc7f2ec40bd8fa65d5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
