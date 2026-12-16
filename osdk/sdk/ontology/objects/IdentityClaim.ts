@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ActorIdentity } from './ActorIdentity.js';
+import type { CljkOrigin } from './CljkOrigin.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,46 @@ import type {
 
 export namespace IdentityClaim {
   export type PropertyKeys =
-    | 'claimPayload'
+    | 'canonicalTargetId'
+    | 'claimIssuerDid'
+    | 'claimSubjectDid'
     | 'claimType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expiryTimestamp'
     | 'governanceStatus'
-    | 'issuedAt'
-    | 'issuerDid'
+    | 'issuedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actorIdentity: $SingleLinkAccessor<ActorIdentity>;
+    readonly issuingActor: $SingleLinkAccessor<ActorIdentity>;
+    readonly verifiedByOrigins: CljkOrigin.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimPayload'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimPayload: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimIssuerDid'
+     */
+    readonly claimIssuerDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimSubjectDid'
+     */
+    readonly claimSubjectDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +91,33 @@ export namespace IdentityClaim {
     /**
      *   property status: active
      *
+     *   display name: 'ExpiryTimestamp'
+     */
+    readonly expiryTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'IssuedTimestamp'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuerDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuerDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface IdentityClaim extends $ObjectTypeDefinition {
     strictProps: IdentityClaim.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdentityClaim';
-    description: 'A verifiable credential or claim attached to an actor identity, sourced from identity-claims.edn.';
+    description: 'An identity claim record asserting a specific credential or attribute about an actor, governed by CLJK-origin policy.';
     displayName: 'Identity Claim';
     icon: {
       type: 'blueprint';
@@ -139,13 +169,14 @@ export interface IdentityClaim extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actorIdentity: $ObjectMetadata.Link<ActorIdentity, false>;
+      issuingActor: $ObjectMetadata.Link<ActorIdentity, false>;
+      verifiedByOrigins: $ObjectMetadata.Link<CljkOrigin, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +185,21 @@ export interface IdentityClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimPayload'
+       *   display name: 'CanonicalTargetId'
        */
-      claimPayload: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimIssuerDid'
+       */
+      claimIssuerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimSubjectDid'
+       */
+      claimSubjectDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +233,33 @@ export interface IdentityClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpiryTimestamp'
+       */
+      expiryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'IssuedTimestamp'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuerDid'
+       *   display name: 'OntologyVerificationState'
        */
-      issuerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerActorIdentity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorLabel: {
-      displayName: 'ActorLabel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,6 +47,12 @@ export namespace registerActorIdentity {
       nullable: false;
       type: 'string';
     };
+    governanceRole: {
+      displayName: 'GovernanceRole';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -59,11 +65,23 @@ export namespace registerActorIdentity {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     registrationTimestamp: {
       displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,10 @@ export namespace registerActorIdentity {
   };
 
   /**
-   * Registers a new actor in the Ashiba network, assigning a DID and activating the identity.
+   * Registers a new actor identity with a DID value and governance role, creating the initial identity record.
    */
   export interface Params {
-    readonly actorLabel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +113,17 @@ export namespace registerActorIdentity {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly governanceRole: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerActorIdentity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new actor in the Ashiba network, assigning a DID and activating the identity.
+     * Registers a new actor identity with a DID value and governance role, creating the initial identity record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerActorIdentity.Params,
@@ -124,28 +148,31 @@ export namespace registerActorIdentity {
 }
 
 /**
- * Registers a new actor in the Ashiba network, assigning a DID and activating the identity.
+ * Registers a new actor identity with a DID value and governance role, creating the initial identity record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} didValue
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceRole
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerActorIdentity extends ActionDefinition<registerActorIdentity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerActorIdentity';
-    description: 'Registers a new actor in the Ashiba network, assigning a DID and activating the identity.';
+    description: 'Registers a new actor identity with a DID value and governance role, creating the initial identity record.';
     displayName: 'Register Actor Identity';
     modifiedEntities: {
       ActorIdentity: {

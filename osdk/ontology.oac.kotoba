@@ -2,115 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.ashibaactoridentity.ontology
+(ontology cloud.itonami.ashibaactoridentitygovernance.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-jp-ashiba-actor")
-  (:iri-base "https://itonami.cloud/ns/ashiba-actor-identity#")
+  (:iri-base "https://itonami.cloud/ns/ashiba-actor-identity-governance#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :ashiba-actor-identity/ActorIdentity
+  (class :ashiba-actor-identity-governance/ActorIdentity
     (:extends [:kotoba/Resource])
-    (:implements [:ashiba-actor-identity/DomainGovernedArtifact])
-    (:primary-key :ashiba-actor-identity/entityId)
-    (:required [:ashiba-actor-identity/entityId :ashiba-actor-identity/didValue :ashiba-actor-identity/actorLabel :ashiba-actor-identity/registrationTimestamp :ashiba-actor-identity/isActive])
-    (:invariant "An ActorIdentity must have a non-empty didValue and isActive must be true for the actor to participate in gate passage.")
-    (:meaning "governs the lifecycle and validity of actor identities within the Ashiba network"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ashiba-actor-identity-governance/entityId)
+    (:required [:ashiba-actor-identity-governance/entityId :ashiba-actor-identity-governance/didValue :ashiba-actor-identity-governance/governanceRole :ashiba-actor-identity-governance/registrationTimestamp :ashiba-actor-identity-governance/isActive])
+    (:invariant "An ActorIdentity must have a non-empty didValue and isActive must be true for any action targeting this object.")
+    (:meaning "governed-identity-subject"))
 
-  (class :ashiba-actor-identity/IdentityClaim
+  (class :ashiba-actor-identity-governance/DidWebDocument
     (:extends [:kotoba/Resource])
-    (:implements [:ashiba-actor-identity/DomainGovernedArtifact])
-    (:primary-key :ashiba-actor-identity/entityId)
-    (:required [:ashiba-actor-identity/entityId :ashiba-actor-identity/claimType :ashiba-actor-identity/claimPayload :ashiba-actor-identity/issuerDid :ashiba-actor-identity/issuedAt])
-    (:invariant "An IdentityClaim must reference a valid issuerDid that corresponds to an existing ActorIdentity in the network.")
-    (:meaning "ensures that identity claims are cryptographically verifiable and bound to a specific issuer DID"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ashiba-actor-identity-governance/entityId)
+    (:required [:ashiba-actor-identity-governance/entityId :ashiba-actor-identity-governance/didSubject :ashiba-actor-identity-governance/verificationMethodCount :ashiba-actor-identity-governance/serviceEndpointCount :ashiba-actor-identity-governance/lastResolvedTimestamp :ashiba-actor-identity-governance/isRevoked])
+    (:invariant "A DidWebDocument must have verificationMethodCount >= 1 and isRevoked must be false to participate in resolution.")
+    (:meaning "identity-resolution-artifact"))
 
-  (class :ashiba-actor-identity/MurakumoGate
+  (class :ashiba-actor-identity-governance/IdentityClaim
     (:extends [:kotoba/Resource])
-    (:implements [:ashiba-actor-identity/DomainGovernedArtifact])
-    (:primary-key :ashiba-actor-identity/entityId)
-    (:required [:ashiba-actor-identity/entityId :ashiba-actor-identity/gateName :ashiba-actor-identity/accessPolicy :ashiba-actor-identity/isOpen :ashiba-actor-identity/lastModified])
-    (:invariant "A MurakumoGate with isOpen=false must reject all passage attempts regardless of actor credential validity.")
-    (:meaning "enforces access control at network boundaries by evaluating actor credentials against gate policies"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ashiba-actor-identity-governance/entityId)
+    (:required [:ashiba-actor-identity-governance/entityId :ashiba-actor-identity-governance/claimIssuerDid :ashiba-actor-identity-governance/claimSubjectDid :ashiba-actor-identity-governance/claimType :ashiba-actor-identity-governance/issuedTimestamp :ashiba-actor-identity-governance/expiryTimestamp])
+    (:invariant "An IdentityClaim must have a non-null expiryTimestamp and validationDigest must match the SHA-256 of the claim payload.")
+    (:meaning "credential-assertion-record"))
 
-  (class :ashiba-actor-identity/DidWebDocument
+  (class :ashiba-actor-identity-governance/CljkOrigin
     (:extends [:kotoba/Resource])
-    (:implements [:ashiba-actor-identity/DomainGovernedArtifact])
-    (:primary-key :ashiba-actor-identity/entityId)
-    (:required [:ashiba-actor-identity/entityId :ashiba-actor-identity/didSubject :ashiba-actor-identity/verificationMethodCount :ashiba-actor-identity/serviceEndpointCount :ashiba-actor-identity/resolvedAt])
-    (:invariant "A DidWebDocument must have at least one verificationMethodCount greater than zero to be considered resolvable.")
-    (:meaning "represents the canonical resolution state of a DID document including verification methods and service endpoints"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ashiba-actor-identity-governance/entityId)
+    (:required [:ashiba-actor-identity-governance/entityId :ashiba-actor-identity-governance/buildHash :ashiba-actor-identity-governance/sourceRepository :ashiba-actor-identity-governance/buildTimestamp :ashiba-actor-identity-governance/isVerified :ashiba-actor-identity-governance/artifactSizeBytes])
+    (:invariant "A CljkOrigin must have isVerified = true before any IdentityClaim can reference it as a verification source.")
+    (:meaning "build-provenance-record"))
 
-  (class :ashiba-actor-identity/StorageProfile
+  (class :ashiba-actor-identity-governance/MurakumoGate
     (:extends [:kotoba/Resource])
-    (:implements [:ashiba-actor-identity/DomainGovernedArtifact])
-    (:primary-key :ashiba-actor-identity/entityId)
-    (:required [:ashiba-actor-identity/entityId :ashiba-actor-identity/profileName :ashiba-actor-identity/backendType :ashiba-actor-identity/retentionDays :ashiba-actor-identity/isDefault])
-    (:invariant "Exactly one StorageProfile with isDefault=true must exist per actor identity to govern artifact persistence.")
-    (:meaning "defines persistence semantics for actor artifacts and ensures retention policy compliance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ashiba-actor-identity-governance/entityId)
+    (:required [:ashiba-actor-identity-governance/entityId :ashiba-actor-identity-governance/gateName :ashiba-actor-identity-governance/lastToggledTimestamp :ashiba-actor-identity-governance/toggledByEntityId])
+    (:invariant "A MurakumoGate must have executionMode in {VALIDATE_ONLY, VALIDATE_AND_EXECUTE} and egressPermitted must be explicitly set.")
+    (:meaning "egress-control-gate"))
 
-  (class :ashiba-actor-identity/CljkOrigin
+  (class :ashiba-actor-identity-governance/StorageProfile
     (:extends [:kotoba/Resource])
-    (:implements [:ashiba-actor-identity/DomainGovernedArtifact])
-    (:primary-key :ashiba-actor-identity/entityId)
-    (:required [:ashiba-actor-identity/entityId :ashiba-actor-identity/sourcePath :ashiba-actor-identity/buildHash :ashiba-actor-identity/compiledAt :ashiba-actor-identity/isVerified])
-    (:invariant "A CljkOrigin record must have isVerified=true before its buildHash can be used for artifact integrity checks.")
-    (:meaning "tracks provenance and build integrity of ClojureScript artifacts within the Ashiba toolchain"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ashiba-actor-identity-governance/entityId)
+    (:required [:ashiba-actor-identity-governance/entityId :ashiba-actor-identity-governance/profileName :ashiba-actor-identity-governance/retentionDays :ashiba-actor-identity-governance/encryptionEnabled :ashiba-actor-identity-governance/maxStorageBytes :ashiba-actor-identity-governance/lastModifiedTimestamp])
+    (:invariant "A StorageProfile must have retentionDays > 0 and maxStorageBytes > 0 at all times.")
+    (:meaning "persistence-policy-record"))
 
-  (relation :ashiba-actor-identity/actorHasIdentityClaim
-    (:from :ashiba-actor-identity/ActorIdentity)
-    (:to :ashiba-actor-identity/IdentityClaim)
-    (:foreign-key :ashiba-actor-identity/entityId))
+  (relation :ashiba-actor-identity-governance/actorIdentityHasDidDocument
+    (:from :ashiba-actor-identity-governance/ActorIdentity)
+    (:to :ashiba-actor-identity-governance/DidWebDocument)
+    (:foreign-key :ashiba-actor-identity-governance/entityId))
 
-  (relation :ashiba-actor-identity/actorResolvesDidDocument
-    (:from :ashiba-actor-identity/ActorIdentity)
-    (:to :ashiba-actor-identity/DidWebDocument)
-    (:foreign-key :ashiba-actor-identity/entityId))
+  (relation :ashiba-actor-identity-governance/identityClaimIssuedByActor
+    (:from :ashiba-actor-identity-governance/ActorIdentity)
+    (:to :ashiba-actor-identity-governance/IdentityClaim)
+    (:foreign-key :ashiba-actor-identity-governance/entityId))
 
-  (relation :ashiba-actor-identity/murakumoGateGuardsActor
-    (:from :ashiba-actor-identity/MurakumoGate)
-    (:to :ashiba-actor-identity/ActorIdentity)
-    (:foreign-key :ashiba-actor-identity/entityId))
+  (relation :ashiba-actor-identity-governance/identityClaimVerifiedByCljkOrigin
+    (:from :ashiba-actor-identity-governance/IdentityClaim)
+    (:to :ashiba-actor-identity-governance/CljkOrigin)
+    (:foreign-key :ashiba-actor-identity-governance/entityId))
 
-  (relation :ashiba-actor-identity/actorUsesStorageProfile
-    (:from :ashiba-actor-identity/ActorIdentity)
-    (:to :ashiba-actor-identity/StorageProfile)
-    (:foreign-key :ashiba-actor-identity/entityId))
+  (relation :ashiba-actor-identity-governance/murakumoGateGovernsActor
+    (:from :ashiba-actor-identity-governance/MurakumoGate)
+    (:to :ashiba-actor-identity-governance/ActorIdentity)
+    (:foreign-key :ashiba-actor-identity-governance/entityId))
 
-  (relation :ashiba-actor-identity/cljkOriginProducesArtifact
-    (:from :ashiba-actor-identity/CljkOrigin)
-    (:to :ashiba-actor-identity/DidWebDocument)
-    (:foreign-key :ashiba-actor-identity/entityId))
+  (relation :ashiba-actor-identity-governance/storageProfileAppliesToActor
+    (:from :ashiba-actor-identity-governance/StorageProfile)
+    (:to :ashiba-actor-identity-governance/ActorIdentity)
+    (:foreign-key :ashiba-actor-identity-governance/entityId))
 
-  (action :ashiba-actor-identity/register-actor-identity
-    (:target :ashiba-actor-identity/ActorIdentity)
+  (cross-relation :ashiba-actor-identity-governance/ashibaActorIdentityGovernanceToRepositoryAnchor
+    (:from :ashiba-actor-identity-governance/ActorIdentity)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :ashiba-actor-identity-governance/repositoryAnchorId))
+
+  (cross-relation :ashiba-actor-identity-governance/ashibaActorIdentityGovernanceToCanonicalParent
+    (:from :ashiba-actor-identity-governance/ActorIdentity)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :ashiba-actor-identity-governance/canonicalTargetId))
+
+  (action :ashiba-actor-identity-governance/register-actor-identity
+    (:target :ashiba-actor-identity-governance/ActorIdentity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new actor in the Ashiba network, assigning a DID and activating the identity."))
+    (:meaning "Registers a new actor identity with a DID value and governance role, creating the initial identity record."))
 
-  (action :ashiba-actor-identity/revoke-identity-claim
-    (:target :ashiba-actor-identity/IdentityClaim)
+  (action :ashiba-actor-identity-governance/resolve-did-document
+    (:target :ashiba-actor-identity-governance/DidWebDocument)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Revokes an active identity claim, marking it as no longer valid for verification."))
+    (:meaning "Triggers resolution of a DID Web Document, updating the lastResolvedTimestamp and verifying document integrity."))
 
-  (action :ashiba-actor-identity/toggle-murakumo-gate
-    (:target :ashiba-actor-identity/MurakumoGate)
+  (action :ashiba-actor-identity-governance/revoke-identity-claim
+    (:target :ashiba-actor-identity-governance/IdentityClaim)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Opens or closes a Murakumo gate to control actor passage through the network."))
+    (:meaning "Revokes an active identity claim by setting its expiry to the current timestamp, preventing further use."))
 
-  (action :ashiba-actor-identity/resolve-did-document
-    (:target :ashiba-actor-identity/DidWebDocument)
+  (action :ashiba-actor-identity-governance/toggle-murakumo-gate
+    (:target :ashiba-actor-identity-governance/MurakumoGate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Triggers resolution of a DID Web document from its well-known endpoint and updates the resolvedAt timestamp."))
+    (:meaning "Toggles the egress posture and execution mode of a Murakumo gate control, recording the toggling actor and timestamp."))
 
-  (action :ashiba-actor-identity/verify-cljk-build-hash
-    (:target :ashiba-actor-identity/CljkOrigin)
+  (action :ashiba-actor-identity-governance/verify-cljk-build-hash
+    (:target :ashiba-actor-identity-governance/CljkOrigin)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Verifies the integrity of a CLJK build artifact by recomputing and comparing the build hash."))
+    (:meaning "Cryptographically verifies the build hash of a CLJK origin record against the source repository artifact."))
+
+  (action :ashiba-actor-identity-governance/update-storage-profile
+    (:target :ashiba-actor-identity-governance/StorageProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates retention, encryption, or capacity settings on a storage profile record."))
 
 )

@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-jp-ashiba-actor" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-ashiba-actor-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.ashibaactoridentity" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.ashibaactoridentitygovernance" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiJpAshibaActor" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Ashiba Actor Identity Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for decentralized actor identity, DID resolution, and Murakumo gate governance within the Ashiba actor network." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/ashiba-actor-identity-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Ashiba Actor Identity Governance" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for managing actor identities, DID web documents, identity claims, CLJK build provenance, Murakumo gate controls, and storage profiles within the Ashiba actor runtime." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "ashibaActorIdentityGovernanceToRepositoryAnchor",
+    "fromObject": "ActorIdentity",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "ashibaActorIdentityGovernanceToCanonicalParent",
+    "fromObject": "ActorIdentity",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
+export const SDK_PACKAGE_NAME = "@itonami/ashiba-actor-identity-governance-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -18,15 +40,19 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "ActorIdentity": "entityId",
-  "IdentityClaim": "entityId",
-  "MurakumoGate": "entityId",
   "DidWebDocument": "entityId",
-  "StorageProfile": "entityId",
-  "CljkOrigin": "entityId"
+  "IdentityClaim": "entityId",
+  "CljkOrigin": "entityId",
+  "MurakumoGate": "entityId",
+  "StorageProfile": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "register-actor-identity": {
     "objectType": "ActorIdentity",
+    "primaryKey": "entityId"
+  },
+  "resolve-did-document": {
+    "objectType": "DidWebDocument",
     "primaryKey": "entityId"
   },
   "revoke-identity-claim": {
@@ -37,12 +63,12 @@ export const ACTION_BINDINGS = {
     "objectType": "MurakumoGate",
     "primaryKey": "entityId"
   },
-  "resolve-did-document": {
-    "objectType": "DidWebDocument",
-    "primaryKey": "entityId"
-  },
   "verify-cljk-build-hash": {
     "objectType": "CljkOrigin",
+    "primaryKey": "entityId"
+  },
+  "update-storage-profile": {
+    "objectType": "StorageProfile",
     "primaryKey": "entityId"
   }
 } as const;

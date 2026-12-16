@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveDidDocument {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,11 +53,29 @@ export namespace resolveDidDocument {
       nullable: false;
       type: 'string';
     };
-    resolvedAt: {
-      displayName: 'ResolvedAt';
+    isRevoked: {
+      displayName: 'IsRevoked';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastResolvedTimestamp: {
+      displayName: 'LastResolvedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     serviceEndpointCount: {
       displayName: 'ServiceEndpointCount';
@@ -80,9 +104,11 @@ export namespace resolveDidDocument {
   };
 
   /**
-   * Triggers resolution of a DID Web document from its well-known endpoint and updates the resolvedAt timestamp.
+   * Triggers resolution of a DID Web Document, updating the lastResolvedTimestamp and verifying document integrity.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly didSubject: ActionParam.PrimitiveType<'string'>;
@@ -95,7 +121,13 @@ export namespace resolveDidDocument {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastResolvedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly serviceEndpointCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +141,7 @@ export namespace resolveDidDocument {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers resolution of a DID Web document from its well-known endpoint and updates the resolvedAt timestamp.
+     * Triggers resolution of a DID Web Document, updating the lastResolvedTimestamp and verifying document integrity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveDidDocument.Params,
@@ -124,19 +156,23 @@ export namespace resolveDidDocument {
 }
 
 /**
- * Triggers resolution of a DID Web document from its well-known endpoint and updates the resolvedAt timestamp.
+ * Triggers resolution of a DID Web Document, updating the lastResolvedTimestamp and verifying document integrity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} didSubject
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastResolvedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} serviceEndpointCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace resolveDidDocument {
 export interface resolveDidDocument extends ActionDefinition<resolveDidDocument.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveDidDocument';
-    description: 'Triggers resolution of a DID Web document from its well-known endpoint and updates the resolvedAt timestamp.';
+    description: 'Triggers resolution of a DID Web Document, updating the lastResolvedTimestamp and verifying document integrity.';
     displayName: 'Resolve DID Document';
     modifiedEntities: {
       DidWebDocument: {

@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/ashiba-actor-identity-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/ashiba-actor-identity-governance-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-ashiba-actor-v1';
 /**

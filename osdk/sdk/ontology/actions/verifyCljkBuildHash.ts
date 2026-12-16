@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyCljkBuildHash {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    artifactSizeBytes: {
+      displayName: 'ArtifactSizeBytes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     buildHash: {
       displayName: 'BuildHash';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    compiledAt: {
-      displayName: 'CompiledAt';
+    buildTimestamp: {
+      displayName: 'BuildTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,8 +71,20 @@ export namespace verifyCljkBuildHash {
       nullable: true;
       type: 'boolean';
     };
-    sourcePath: {
-      displayName: 'SourcePath';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceRepository: {
+      displayName: 'SourceRepository';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,12 +104,16 @@ export namespace verifyCljkBuildHash {
   };
 
   /**
-   * Verifies the integrity of a CLJK build artifact by recomputing and comparing the build hash.
+   * Cryptographically verifies the build hash of a CLJK origin record against the source repository artifact.
    */
   export interface Params {
+    readonly artifactSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly buildHash: ActionParam.PrimitiveType<'string'>;
 
-    readonly compiledAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,7 +127,11 @@ export namespace verifyCljkBuildHash {
 
     readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sourcePath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceRepository: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace verifyCljkBuildHash {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Verifies the integrity of a CLJK build artifact by recomputing and comparing the build hash.
+     * Cryptographically verifies the build hash of a CLJK origin record against the source repository artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyCljkBuildHash.Params,
@@ -124,28 +156,32 @@ export namespace verifyCljkBuildHash {
 }
 
 /**
- * Verifies the integrity of a CLJK build artifact by recomputing and comparing the build hash.
+ * Cryptographically verifies the build hash of a CLJK origin record against the source repository artifact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} [artifactSizeBytes]
  * @param {ActionParam.PrimitiveType<"string">} buildHash
- * @param {ActionParam.PrimitiveType<"timestamp">} compiledAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} sourcePath
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceRepository
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyCljkBuildHash extends ActionDefinition<verifyCljkBuildHash.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyCljkBuildHash';
-    description: 'Verifies the integrity of a CLJK build artifact by recomputing and comparing the build hash.';
+    description: 'Cryptographically verifies the build hash of a CLJK origin record against the source repository artifact.';
     displayName: 'Verify CLJK Build Hash';
     modifiedEntities: {
       CljkOrigin: {

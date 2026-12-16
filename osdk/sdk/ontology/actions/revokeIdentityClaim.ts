@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeIdentityClaim {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    claimPayload: {
-      displayName: 'ClaimPayload';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    claimIssuerDid: {
+      displayName: 'ClaimIssuerDid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    claimSubjectDid: {
+      displayName: 'ClaimSubjectDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,22 +59,34 @@ export namespace revokeIdentityClaim {
       nullable: false;
       type: 'string';
     };
+    expiryTimestamp: {
+      displayName: 'ExpiryTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    issuedAt: {
-      displayName: 'IssuedAt';
+    issuedTimestamp: {
+      displayName: 'IssuedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    issuerDid: {
-      displayName: 'IssuerDid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +104,14 @@ export namespace revokeIdentityClaim {
   };
 
   /**
-   * Revokes an active identity claim, marking it as no longer valid for verification.
+   * Revokes an active identity claim by setting its expiry to the current timestamp, preventing further use.
    */
   export interface Params {
-    readonly claimPayload: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly claimIssuerDid: ActionParam.PrimitiveType<'string'>;
+
+    readonly claimSubjectDid: ActionParam.PrimitiveType<'string'>;
 
     readonly claimType: ActionParam.PrimitiveType<'string'>;
 
@@ -95,11 +123,15 @@ export namespace revokeIdentityClaim {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly expiryTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly issuedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly issuerDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace revokeIdentityClaim {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revokes an active identity claim, marking it as no longer valid for verification.
+     * Revokes an active identity claim by setting its expiry to the current timestamp, preventing further use.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeIdentityClaim.Params,
@@ -124,28 +156,32 @@ export namespace revokeIdentityClaim {
 }
 
 /**
- * Revokes an active identity claim, marking it as no longer valid for verification.
+ * Revokes an active identity claim by setting its expiry to the current timestamp, preventing further use.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} claimPayload
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} claimIssuerDid
+ * @param {ActionParam.PrimitiveType<"string">} claimSubjectDid
  * @param {ActionParam.PrimitiveType<"string">} claimType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [expiryTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
- * @param {ActionParam.PrimitiveType<"string">} issuerDid
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokeIdentityClaim extends ActionDefinition<revokeIdentityClaim.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeIdentityClaim';
-    description: 'Revokes an active identity claim, marking it as no longer valid for verification.';
+    description: 'Revokes an active identity claim by setting its expiry to the current timestamp, preventing further use.';
     displayName: 'Revoke Identity Claim';
     modifiedEntities: {
       IdentityClaim: {

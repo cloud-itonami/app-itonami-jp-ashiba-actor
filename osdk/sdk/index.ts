@@ -3,6 +3,7 @@ export {
   resolveDidDocument,
   revokeIdentityClaim,
   toggleMurakumoGate,
+  updateStorageProfile,
   verifyCljkBuildHash,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
@@ -14,8 +15,10 @@ export {
   ActorIdentity,
   CljkOrigin,
   DidWebDocument,
+  RepositoryAnchor,
   IdentityClaim,
   MurakumoGate,
+  SekaiShushuDomain,
   StorageProfile,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
