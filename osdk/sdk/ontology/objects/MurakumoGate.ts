@@ -17,29 +17,31 @@ import type {
 
 export namespace MurakumoGate {
   export type PropertyKeys =
-    | 'accessPolicy'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'gateName'
     | 'governanceStatus'
-    | 'isOpen'
-    | 'lastModified'
+    | 'lastToggledTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'toggledByEntityId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly guardedActors: ActorIdentity.ObjectSet;
+    readonly governedActors: ActorIdentity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccessPolicy'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accessPolicy: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +81,27 @@ export namespace MurakumoGate {
     /**
      *   property status: active
      *
-     *   display name: 'IsOpen'
+     *   display name: 'LastToggledTimestamp'
      */
-    readonly isOpen: $PropType['boolean'] | undefined;
+    readonly lastToggledTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ToggledByEntityId'
+     */
+    readonly toggledByEntityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface MurakumoGate extends $ObjectTypeDefinition {
     strictProps: MurakumoGate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MurakumoGate';
-    description: 'A gate or access-control point managed by the Murakumo module, controlling actor passage through the network.';
+    description: 'A Murakumo gate control record governing egress and execution permissions for actor operations under ADR-2608130100.';
     displayName: 'Murakumo Gate';
     icon: {
       type: 'blueprint';
@@ -139,13 +153,13 @@ export interface MurakumoGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      guardedActors: $ObjectMetadata.Link<ActorIdentity, true>;
+      governedActors: $ObjectMetadata.Link<ActorIdentity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +168,9 @@ export interface MurakumoGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AccessPolicy'
+       *   display name: 'CanonicalTargetId'
        */
-      accessPolicy: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +210,27 @@ export interface MurakumoGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOpen'
+       *   display name: 'LastToggledTimestamp'
        */
-      isOpen: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastToggledTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ToggledByEntityId'
+       */
+      toggledByEntityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

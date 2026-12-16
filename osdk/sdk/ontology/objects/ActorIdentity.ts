@@ -1,10 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IdentityClaim } from './IdentityClaim.js';
 import type { DidWebDocument } from './DidWebDocument.js';
+import type { IdentityClaim } from './IdentityClaim.js';
 import type { MurakumoGate } from './MurakumoGate.js';
 import type { StorageProfile } from './StorageProfile.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,32 +22,37 @@ import type {
 
 export namespace ActorIdentity {
   export type PropertyKeys =
-    | 'actorLabel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'didValue'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'governanceRole'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
     | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly didDocuments: DidWebDocument.ObjectSet;
-    readonly guardingGate: $SingleLinkAccessor<MurakumoGate>;
-    readonly identityClaims: IdentityClaim.ObjectSet;
-    readonly storageProfiles: StorageProfile.ObjectSet;
+    readonly governingGate: $SingleLinkAccessor<MurakumoGate>;
+    readonly issuedClaims: IdentityClaim.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly storageProfile: $SingleLinkAccessor<StorageProfile>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorLabel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorLabel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,6 +86,12 @@ export namespace ActorIdentity {
     /**
      *   property status: active
      *
+     *   display name: 'GovernanceRole'
+     */
+    readonly governanceRole: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -91,9 +104,21 @@ export namespace ActorIdentity {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegistrationTimestamp'
      */
     readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -136,7 +161,7 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
     strictProps: ActorIdentity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorIdentity';
-    description: 'Represents a registered actor within the Ashiba network with a Decentralized Identifier (DID) and associated identity claims.';
+    description: 'A registered actor identity record that binds a DID to a governance role within the Ashiba actor runtime.';
     displayName: 'Actor Identity';
     icon: {
       type: 'blueprint';
@@ -145,16 +170,18 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       didDocuments: $ObjectMetadata.Link<DidWebDocument, true>;
-      guardingGate: $ObjectMetadata.Link<MurakumoGate, false>;
-      identityClaims: $ObjectMetadata.Link<IdentityClaim, true>;
-      storageProfiles: $ObjectMetadata.Link<StorageProfile, true>;
+      governingGate: $ObjectMetadata.Link<MurakumoGate, false>;
+      issuedClaims: $ObjectMetadata.Link<IdentityClaim, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      storageProfile: $ObjectMetadata.Link<StorageProfile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,9 +190,9 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorLabel'
+       *   display name: 'CanonicalTargetId'
        */
-      actorLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,6 +226,12 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GovernanceRole'
+       */
+      governanceRole: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -211,9 +244,21 @@ export interface ActorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegistrationTimestamp'
        */
       registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

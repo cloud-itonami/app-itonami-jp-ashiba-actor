@@ -17,29 +17,33 @@ import type {
 
 export namespace StorageProfile {
   export type PropertyKeys =
-    | 'backendType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'encryptionEnabled'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDefault'
+    | 'lastModifiedTimestamp'
+    | 'maxStorageBytes'
+    | 'ontologyVerificationState'
     | 'profileName'
+    | 'repositoryAnchorId'
     | 'retentionDays'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actorIdentity: $SingleLinkAccessor<ActorIdentity>;
+    readonly applicableActors: ActorIdentity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BackendType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly backendType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,6 +56,12 @@ export namespace StorageProfile {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EncryptionEnabled'
+     */
+    readonly encryptionEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +83,33 @@ export namespace StorageProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsDefault'
+     *   display name: 'LastModifiedTimestamp'
      */
-    readonly isDefault: $PropType['boolean'] | undefined;
+    readonly lastModifiedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MaxStorageBytes'
+     */
+    readonly maxStorageBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProfileName'
      */
     readonly profileName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface StorageProfile extends $ObjectTypeDefinition {
     strictProps: StorageProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StorageProfile';
-    description: 'A storage configuration profile defining how actor artifacts and claims are persisted, sourced from storage-profile.edn.';
+    description: 'A storage profile record defining persistence and retention policies for actor-related data within the Ashiba runtime.';
     displayName: 'Storage Profile';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface StorageProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actorIdentity: $ObjectMetadata.Link<ActorIdentity, false>;
+      applicableActors: $ObjectMetadata.Link<ActorIdentity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +182,9 @@ export interface StorageProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BackendType'
+       *   display name: 'CanonicalTargetId'
        */
-      backendType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,6 +197,12 @@ export interface StorageProfile extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EncryptionEnabled'
+       */
+      encryptionEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +224,33 @@ export interface StorageProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDefault'
+       *   display name: 'LastModifiedTimestamp'
        */
-      isDefault: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastModifiedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MaxStorageBytes'
+       */
+      maxStorageBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProfileName'
        */
       profileName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ActorIdentity } from './ActorIdentity.js';
-import type { CljkOrigin } from './CljkOrigin.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,13 +17,17 @@ import type {
 
 export namespace DidWebDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'didSubject'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'resolvedAt'
+    | 'isRevoked'
+    | 'lastResolvedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'serviceEndpointCount'
     | 'updatedAt'
     | 'validationDigest'
@@ -32,10 +35,15 @@ export namespace DidWebDocument {
 
   export interface Links {
     readonly actorIdentity: $SingleLinkAccessor<ActorIdentity>;
-    readonly originRecord: $SingleLinkAccessor<CljkOrigin>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +83,27 @@ export namespace DidWebDocument {
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedAt'
+     *   display name: 'IsRevoked'
      */
-    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    readonly isRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastResolvedTimestamp'
+     */
+    readonly lastResolvedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +158,7 @@ export interface DidWebDocument extends $ObjectTypeDefinition {
     strictProps: DidWebDocument.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DidWebDocument';
-    description: 'A DID Web document containing verification methods and service endpoints, as resolved from .well-known/did.json.';
+    description: 'A DID Web Document containing verification material and service endpoints for actor identity resolution.';
     displayName: 'DID Web Document';
     icon: {
       type: 'blueprint';
@@ -141,19 +167,24 @@ export interface DidWebDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       actorIdentity: $ObjectMetadata.Link<ActorIdentity, false>;
-      originRecord: $ObjectMetadata.Link<CljkOrigin, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +224,27 @@ export interface DidWebDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedAt'
+       *   display name: 'IsRevoked'
        */
-      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastResolvedTimestamp'
+       */
+      lastResolvedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

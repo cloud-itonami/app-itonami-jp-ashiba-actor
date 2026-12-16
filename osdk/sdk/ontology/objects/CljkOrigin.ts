@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DidWebDocument } from './DidWebDocument.js';
+import type { IdentityClaim } from './IdentityClaim.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace CljkOrigin {
   export type PropertyKeys =
+    | 'artifactSizeBytes'
     | 'buildHash'
-    | 'compiledAt'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
-    | 'sourcePath'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceRepository'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producedDocuments: DidWebDocument.ObjectSet;
+    readonly claim: $SingleLinkAccessor<IdentityClaim>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactSizeBytes'
+     */
+    readonly artifactSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +53,15 @@ export namespace CljkOrigin {
     /**
      *   property status: active
      *
-     *   display name: 'CompiledAt'
+     *   display name: 'BuildTimestamp'
      */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +101,21 @@ export namespace CljkOrigin {
     /**
      *   property status: active
      *
-     *   display name: 'SourcePath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourcePath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRepository'
+     */
+    readonly sourceRepository: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface CljkOrigin extends $ObjectTypeDefinition {
     strictProps: CljkOrigin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CljkOrigin';
-    description: 'Provenance record for ClojureScript (CLJK) source artifacts, tracking origin and build metadata from cljk-origin.edn.';
+    description: 'A Clojure CLI build provenance record tracking the origin and integrity of CLJK artifacts used in the Ashiba actor runtime.';
     displayName: 'CLJK Origin';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface CljkOrigin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedDocuments: $ObjectMetadata.Link<DidWebDocument, true>;
+      claim: $ObjectMetadata.Link<IdentityClaim, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactSizeBytes'
+       */
+      artifactSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +194,15 @@ export interface CljkOrigin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompiledAt'
+       *   display name: 'BuildTimestamp'
        */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +242,21 @@ export interface CljkOrigin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourcePath'
+       *   display name: 'OntologyVerificationState'
        */
-      sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRepository'
+       */
+      sourceRepository: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace toggleMurakumoGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    accessPolicy: {
-      displayName: 'AccessPolicy';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,17 +53,29 @@ export namespace toggleMurakumoGate {
       nullable: false;
       type: 'string';
     };
-    isOpen: {
-      displayName: 'IsOpen';
+    lastToggledTimestamp: {
+      displayName: 'LastToggledTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    lastModified: {
-      displayName: 'LastModified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    toggledByEntityId: {
+      displayName: 'ToggledByEntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +92,10 @@ export namespace toggleMurakumoGate {
   };
 
   /**
-   * Opens or closes a Murakumo gate to control actor passage through the network.
+   * Toggles the egress posture and execution mode of a Murakumo gate control, recording the toggling actor and timestamp.
    */
   export interface Params {
-    readonly accessPolicy: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +109,13 @@ export namespace toggleMurakumoGate {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOpen: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastToggledTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly toggledByEntityId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace toggleMurakumoGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Opens or closes a Murakumo gate to control actor passage through the network.
+     * Toggles the egress posture and execution mode of a Murakumo gate control, recording the toggling actor and timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: toggleMurakumoGate.Params,
@@ -124,28 +140,30 @@ export namespace toggleMurakumoGate {
 }
 
 /**
- * Opens or closes a Murakumo gate to control actor passage through the network.
+ * Toggles the egress posture and execution mode of a Murakumo gate control, recording the toggling actor and timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} accessPolicy
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} gateName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isOpen
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastToggledTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} toggledByEntityId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface toggleMurakumoGate extends ActionDefinition<toggleMurakumoGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'toggleMurakumoGate';
-    description: 'Opens or closes a Murakumo gate to control actor passage through the network.';
+    description: 'Toggles the egress posture and execution mode of a Murakumo gate control, recording the toggling actor and timestamp.';
     displayName: 'Toggle Murakumo Gate';
     modifiedEntities: {
       MurakumoGate: {
